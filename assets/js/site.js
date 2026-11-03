@@ -87,12 +87,23 @@
     });
   });
 
-  /* ---------- cookie bar + Google Analytics (only after Accept) ---------- */
+  /* ---------- cookie bar + Google Analytics and Microsoft Clarity (only after Accept) ---------- */
   var bar = $('#cookie-bar');
   function loadGA() {
     if (!S.gaId || window.__ga) return; window.__ga = 1;
     var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(S.gaId); document.head.appendChild(s);
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', S.gaId, { anonymize_ip: true });
+    loadClarity();
+  }
+  /* Microsoft Clarity (heatmaps and session recordings), also only after Accept */
+  function loadClarity() {
+    var id = S.clarityId || 'yps97a0sb7';
+    if (!id || window.__clarity) return; window.__clarity = 1;
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', id);
   }
   var choice = store('weita_cookies');
   if (choice === 'accept') loadGA(); else if (!choice && bar && S.gaId) bar.hidden = false;
