@@ -1,413 +1,98 @@
 <!DOCTYPE html>
-<html lang="en" data-c="bwr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloudburst Security Conclave · Next in cloud security</title>
-<link rel="stylesheet" href="fonts/fonts.css">
-<meta name="description" content="Cloudburst Security Conclave: senior cloud security talent and leaders in one room in Bengaluru, first week of March. Curated by WeiTA.">
+<title>Cloudburst Security Conclave</title>
+<meta name="description" content="The room where Bengaluru’s senior cloud security talent ask the questions, and leaders answer them. First week of March, invite only.">
 <link rel="icon" href="logo/Cloudburst_App_Icon_32px.png">
-<style>
-:root{color-scheme:dark;--paper:#F4F1EC;--mist:#B9B6DA;--red:#FF4D5E;--soft:#D6D3EE;--line:rgba(244,241,236,.16);--glass:rgba(255,255,255,.06);--head:'Space Grotesk',system-ui,sans-serif;--text:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
-[data-c=bw]{--g:radial-gradient(90% 70% at 85% 8%,rgba(76,110,245,.55) 0%,transparent 60%),radial-gradient(80% 60% at 0% 100%,rgba(43,36,112,.9) 0%,transparent 70%),linear-gradient(160deg,#0B0F2E 0%,#14206B 38%,#1E3A9E 70%,#2B2470 100%);--ov:linear-gradient(100deg,rgba(11,15,46,.96) 0%,rgba(20,32,107,.86) 45%,rgba(30,58,158,.55) 100%);--acc:#F4F1EC;--accInk:#14206B;--dot:#8FB0FF}
-[data-c=bwr]{--g:radial-gradient(90% 70% at 88% 6%,rgba(200,53,79,.75) 0%,transparent 58%),radial-gradient(70% 55% at 0% 100%,rgba(122,35,80,.55) 0%,transparent 70%),linear-gradient(160deg,#120F2E 0%,#1B1650 35%,#2B2470 65%,#3A1F5E 100%);--ov:linear-gradient(100deg,rgba(18,15,46,.96) 0%,rgba(27,22,80,.86) 45%,rgba(122,35,80,.55) 100%);--acc:var(--red);--accInk:#fff;--dot:#FF7A87}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px;background:#120F2E}
-body{margin:0;min-height:100vh;color:var(--paper);font:16px/1.55 var(--text);overflow-x:clip;background:var(--g);background-attachment:fixed}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background:repeating-linear-gradient(100deg,rgba(255,255,255,.14) 0 1px,transparent 1px 4px);z-index:0}
-body>*{position:relative;z-index:1}
-h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;letter-spacing:-.02em}
-p{margin:0}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.sb{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px clamp(16px,4vw,40px);background:#07051A;color:#E8E6F4;font-size:13px}
-.sw{display:flex;border:1.5px solid rgba(232,230,244,.25);border-radius:999px;padding:3px}
-.sw button{border:0;background:none;color:#CFCBE6;border-radius:999px;padding:7px 12px;min-height:38px;font:600 13px var(--head)}
-.sw button[aria-pressed=true]{background:#fff;color:#120F2E}
-nav{position:sticky;top:0;z-index:10;background:rgba(10,8,32,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font:600 16px var(--head);text-decoration:none;flex:none}
-.brand img{height:20px;width:auto;display:block}.brand img.icon{height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(244,241,236,.25)}.brand img.cloud{height:24px}
-.brand span{color:var(--mist);font-weight:500}
-.nl{display:flex;gap:22px;margin-left:auto;font-size:14px}
-.nl a{text-decoration:none;color:var(--soft)}
-.nl a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:var(--accInk);font:600 16px var(--head);text-decoration:none;white-space:nowrap;border:0}
-.btn:hover{filter:brightness(1.08)}
-.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
-.ghost{background:rgba(255,255,255,.06);color:var(--paper);border:1.5px solid rgba(244,241,236,.35)}
-.ghost:hover{border-color:#fff}
-@media(max-width:860px){.nl{display:none}nav .btn{margin-left:auto}}
-@media(max-width:520px){nav .brand span{display:none}}
-.hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,72px)}
-.hero::before{content:'';position:absolute;inset:0;background:var(--g);z-index:-1}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--head);color:var(--soft)}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--dot)}
-.hero h1{font-size:clamp(46px,7vw,86px);font-weight:700;margin:14px 0 6px}
-.hero h1 b{display:block;font-weight:500;font-size:.4em;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);margin-top:10px}
-.hero .line{font:500 clamp(20px,2.2vw,26px)/1.3 var(--head);margin-top:18px;max-width:22em}
-.when{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font:600 16px var(--head);color:var(--soft)}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.art img{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
-.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,8,32,.35)}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.fact{padding:22px 16px 22px 0}
-.fact b{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--head)}
-.fact span{font-size:14px;color:var(--soft)}
-@media(max-width:640px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* video */
-.vid{padding-top:clamp(32px,5vw,56px)}
-.vbox{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1280/656;background:#1B1650}
-.vbox video{width:100%;height:100%;object-fit:cover;display:block}
-.vbox::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,10,36,.85));pointer-events:none}
-.vcap{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(14px,3vw,28px);z-index:1;display:grid;gap:4px}
-.vcap b{font:600 clamp(20px,2.6vw,32px)/1.15 var(--head)}
-.vcap span{font-size:14px;color:var(--soft)}
-.vplay{position:absolute;right:16px;bottom:16px;z-index:2;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(244,241,236,.5);background:rgba(12,10,36,.5);font-size:15px}
-section{padding:clamp(56px,7vw,92px) 0}
-.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:28px}
-.sh h2{font-size:clamp(28px,3.6vw,42px);font-weight:600;max-width:18em}
-.sh p{color:var(--soft);max-width:32em}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:12px;align-content:start;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.card .who{font:600 13px var(--head);color:var(--dot)}
-.card h3{font-size:22px;font-weight:600}
-.card p{color:var(--soft)}
-.go{display:inline-flex;align-items:center;min-height:44px;font:600 15px var(--head);text-decoration:none;color:var(--paper)}
-/* sliding cards */
-.slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px}
-.slider::-webkit-scrollbar{display:none}
-.slide{flex:0 0 min(360px,84%);scroll-snap-align:start;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--glass);display:grid;grid-template-rows:180px auto}
-.slide .pic{position:relative;background:#1B1650}
-.slide .pic.art{height:190px;overflow:hidden;background:radial-gradient(70% 90% at 100% 0%,rgba(255,77,94,.55),transparent 60%),linear-gradient(150deg,#2B2470,#1B1650 60%,#120F2E)}
-.slide .pic.a1{background:radial-gradient(70% 90% at 0% 0%,rgba(255,77,94,.5),transparent 60%),linear-gradient(200deg,#3A1F5E,#1B1650 60%,#120F2E)}
-.slide .pic.a2{background:radial-gradient(80% 80% at 50% 120%,rgba(255,77,94,.55),transparent 60%),linear-gradient(170deg,#1B1650,#2B2470 60%,#120F2E)}
-[data-c=bw] .slide .pic.art{background:radial-gradient(70% 90% at 100% 0%,rgba(110,150,255,.55),transparent 60%),linear-gradient(150deg,#1E3A9E,#14206B 60%,#0B0F2E)}
-.slide .pic.art img.mk{position:absolute;right:-18px;top:-8px;width:210px;height:auto;opacity:.22;object-fit:contain}
-.slide .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.slide .pic::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(12,10,36,.8))}
-.slide .pic span{position:absolute;left:18px;bottom:12px;z-index:1;font:600 13px var(--head);padding:4px 10px;border-radius:999px;background:rgba(12,10,36,.6);border:1px solid var(--line)}
-.slide .body{padding:22px;display:grid;gap:10px;align-content:start}
-.slide h3{font-size:22px}
-.slide p{color:var(--soft)}
-.slide .btn{justify-self:start;align-self:start;margin-top:auto}
-.slide{display:flex;flex-direction:column}.slide .body{flex:1;display:flex;flex-direction:column;gap:10px}
-.slide.lead{border-color:var(--dot)}
-@media(min-width:900px){.slide{flex-basis:calc((100% - 36px)/3)}}
-.arrows{display:flex;gap:8px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.05);font-size:20px}
-.arrows button:hover{border-color:var(--paper)}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
-.dots button{width:28px;height:6px;border-radius:3px;border:0;background:var(--line);padding:0}
-.dots button[aria-current=true]{background:var(--dot)}
-/* chips */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chips button{border:1.5px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:10px 16px;min-height:44px;font:600 14px var(--head);color:var(--soft)}
-.chips button[aria-pressed=true]{background:var(--paper);color:#120F2E;border-color:var(--paper)}
-.tx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
-@media(max-width:860px){.tx{grid-template-columns:minmax(0,1fr)}}
-#talent{overflow-x:clip}
-.dz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-@media(max-width:860px){.dz{grid-template-columns:minmax(0,1fr)}}
-.dial{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto;touch-action:none;user-select:none}
-.disc{position:absolute;inset:0;border-radius:50%;cursor:grab;outline:none;transition:transform .7s cubic-bezier(.2,.7,.2,1);
- background:radial-gradient(circle at 50% 50%,transparent 0 38%,rgba(255,255,255,.05) 38.2% 100%),conic-gradient(from 0deg,rgba(255,77,94,.35),rgba(43,36,112,.6),rgba(122,35,80,.45),rgba(43,36,112,.6),rgba(255,77,94,.35));
- border:1.5px solid var(--line);box-shadow:inset 0 0 0 26px rgba(10,8,32,.35),0 30px 80px rgba(0,0,0,.35)}
-[data-c=bw] .disc{background:radial-gradient(circle at 50% 50%,transparent 0 38%,rgba(255,255,255,.05) 38.2% 100%),conic-gradient(from 0deg,rgba(110,150,255,.45),rgba(20,32,107,.6),rgba(76,110,245,.4),rgba(20,32,107,.6),rgba(110,150,255,.45))}
-.disc.drag{transition:none;cursor:grabbing}
-.disc:focus-visible{box-shadow:0 0 0 3px var(--dot)}
-.spoke{position:absolute;left:50%;top:50%;width:0;height:0}
-.spoke button{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border:1.5px solid var(--line);background:rgba(10,8,32,.55);color:var(--soft);border-radius:999px;padding:8px 13px;min-height:40px;font:600 13px var(--head);white-space:nowrap;transition:background .3s,color .3s,transform .3s}
-.spoke button[aria-selected=true]{background:var(--paper);color:#120F2E;border-color:var(--paper);transform:translate(-50%,-50%) scale(1.08)}
-.ptr{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border:11px solid transparent;border-top:16px solid var(--acc);z-index:2}
-.hub{position:absolute;inset:27%;border-radius:50%;display:grid;place-content:center;text-align:center;gap:6px;padding:10px;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.12),rgba(10,8,32,.7));border:1.5px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
-.hub b{font:700 clamp(19px,2.4vw,26px)/1.1 var(--head)}
-.hub .yrs{font:600 14px var(--mono);color:var(--dot)}
-.hub small{font-size:13px;color:var(--soft)}
-.hub{inset:20%!important;gap:8px!important}
-.hub b#txName{font:700 clamp(17px,2vw,22px)/1.1 var(--head)}
-.hub .seatsn{font:500 13px var(--head);color:var(--soft)}.hub .seatsn em{font:700 28px/1 var(--head);font-style:normal;color:var(--paper);margin-right:4px}
-.yb{display:grid;gap:0;width:196px;margin:2px auto 0}
-.yb span small{display:block;font:500 10px var(--mono);color:var(--mist)}
-.yb div{display:grid;grid-template-columns:70px 1fr 24px;gap:8px;padding:5px 0;gap:6px;align-items:center;font:600 12px var(--head);color:var(--soft);text-align:left}
-.yb i{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.yb u{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .5s}
-.yb b{font:700 15px/1 var(--head);white-space:nowrap;color:var(--paper);text-align:right}.yb b small{font:500 11px var(--text);color:var(--dot)}.hub .seatsn strong{color:var(--dot);font:600 13px var(--head)}
-.hub .ybl{font-size:11px;color:var(--mist)}
-@media(max-width:520px){.dial{width:100%!important}.hub{inset:24%!important;gap:4px!important}.hub b#txName{font-size:14px}.hub .seatsn em{font-size:20px}.yb{width:160px;gap:2px}.yb div{grid-template-columns:56px 1fr 18px;padding:3px 0;font-size:10px;gap:4px}.yb span small{font-size:8.5px}.yb b{font-size:11px}.hub .ybl{font-size:9.5px}}
-.dcard .cap{font:500 20px/1.3 var(--head);margin:0 0 6px}
-.drow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
-.rb{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--paper);font-size:18px}
-@media(max-width:520px){.spoke button{font-size:11.5px;padding:6px 9px;min-height:34px}.dial{width:min(100%,340px)}}
-.tile{position:relative;overflow:hidden;border-radius:22px;padding:28px;min-height:300px;display:grid;align-content:end;gap:8px;background:radial-gradient(80% 90% at 100% 0%,rgba(255,77,94,.45),transparent 60%),linear-gradient(150deg,#2B2470,#1B1650 60%,#120F2E)}
-[data-c=bw] .tile{background:radial-gradient(80% 90% at 100% 0%,rgba(110,150,255,.5),transparent 60%),linear-gradient(150deg,#1E3A9E,#14206B 60%,#0B0F2E)}
-.tile b{font:700 clamp(34px,4.6vw,56px)/1 var(--head)}
-.tile p{font:500 19px/1.3 var(--head);color:var(--soft);max-width:18em}
-.tile img{position:absolute;top:22px;right:22px;width:110px;opacity:.18}
-.photo{border-radius:22px;overflow:hidden;position:relative;min-height:320px;background:#1B1650;margin:0}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,10,36,.85))}
-.photo figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;font:600 clamp(20px,2.2vw,26px)/1.2 var(--head)}
-.roles{display:flex;flex-wrap:wrap;gap:6px}
-.roles span{font:500 13px var(--mono);padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.08)}
-.qline{font:500 18px/1.35 var(--head);padding-left:14px;border-left:3px solid var(--dot)}
-.lbl{font:600 13px var(--head);color:var(--mist)}
-.panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media(max-width:960px){.panels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.panels{grid-template-columns:minmax(0,1fr)}}
-.pn{text-align:left;border:1px solid var(--line);background:var(--glass);border-radius:20px;padding:20px;display:grid;gap:8px;align-content:start;min-height:140px}
-.pn .n{font:500 13px var(--mono);color:var(--dot)}
-.pn h3{font-size:20px}
-.pn .open{font-size:13px;color:var(--mist)}
-.pn[aria-pressed=true]{background:rgba(255,255,255,.14);border-color:var(--paper)}
-.seats{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
-@media(max-width:860px){.seats{grid-template-columns:minmax(0,1fr)}}
-.seatlist{display:grid;gap:10px}
-.seat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;border:1px dashed rgba(244,241,236,.3);background:rgba(255,255,255,.03)}
-.seat .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2B2470,#7A2350);display:grid;place-items:center}
-.seat .av img{width:24px}
-.seat b{font:600 16px var(--head);display:block}
-.seat small{color:var(--mist);font-size:13px}
-.seat a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--acc);color:var(--accInk);font:600 14px var(--head);text-decoration:none;white-space:nowrap}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
-.big b{display:block;font:700 clamp(52px,7vw,84px)/1 var(--head)}
-.big b i{font-style:normal;color:var(--dot)}
-footer{padding:28px 0 40px;font-size:14px;color:var(--soft);border-top:1px solid var(--line);background:rgba(7,5,26,.5)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
-footer .mail{font:600 15px var(--head);color:var(--paper)}
-.stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-@media(max-width:620px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.st{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.04)}
-.st b{display:block;font:700 34px/1 var(--head)}.st span{font-size:14px;color:var(--soft)}
-.seat em{display:block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dot);font-style:normal;margin-bottom:2px}
-.seat.mod{border-style:solid;border-color:var(--dot);background:rgba(255,255,255,.06)}
-.fn{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
-@media(max-width:900px){.fn{grid-template-columns:minmax(0,1fr)}}
-.meter{display:flex;align-items:baseline;gap:10px;margin:6px 0}
-.meter b{font:700 clamp(52px,7vw,84px)/1 var(--head)}.meter span{font:600 18px var(--head);color:var(--soft)}
-.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:10px}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
-.roleshift{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
-@media(max-width:900px){.roleshift{grid-template-columns:minmax(0,1fr)}}
-.shift{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
-.shift>div:not(.arr){border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.04)}
-.shift .arr{font:700 26px var(--head);color:var(--dot)}
-@media(max-width:520px){.shift{grid-template-columns:minmax(0,1fr)}.shift .arr{transform:rotate(90deg);justify-self:center}}
-.src{font-size:12px;color:var(--mist);margin-top:12px}
-html.js .rv{opacity:0;transform:translateY(48px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-html.js .rv.in{opacity:1;transform:none}
-html.js .slider .rv{transform:translateY(60px)}
-html.js .slider .rv.in{transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta property="og:title" content="Cloudburst Security Conclave">
+<meta property="og:description" content="The room where Bengaluru’s senior cloud security talent ask the questions, and leaders answer them. First week of March, invite only.">
+<meta name="theme-color" content="#120F2E">
+<link rel="preload" as="image" href="img/room/ask.jpg">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-
-<nav aria-label="Main"><div class="wrap">
-  <a class="brand" href="#top"><img class="lgimg icon" src="logo/Cloudburst_App_Icon.svg" alt="">Cloudburst <span>Security Conclave</span></a>
+<a class="skip" href="#join">Skip to ways to join</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top"><img src="logo/Cloudburst_Mark_Solid_Paper.svg" alt="">Cloudburst <span>Security Conclave</span></a>
   <div class="nl"><a href="#join">Be part of it</a><a href="#talent">The talent</a><a href="#panels">On stage</a><a href="#why">Field notes</a></div>
-  <a class="btn sm" href="#join-talent">Join as talent</a>
+  <button type="button" class="btn sm" data-ask="talent">Join as talent</button>
+  <button type="button" class="menu-b" aria-label="Open menu"><i></i></button>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <span class="eyebrow"><i></i>Next in cloud security</span>
-    <h1>Cloudburst<b>Security Conclave</b></h1>
-    <p class="line">The room where Bengaluru’s senior cloud security talent ask the questions, and leaders answer them.</p>
-    <div class="when"><span>First week of March</span><span>Bengaluru</span><span>Invite only</span></div>
-    <div class="acts">
-      <a class="btn" href="#join-talent">Join as talent</a>
-      <a class="btn" href="#join">Sponsor or exhibit</a>
+<div class="open" id="top"><div class="stage0">
+  <header class="hero" id="hero"><div class="wrap">
+    <div class="grid">
+      <div id="heroTx">
+        <p class="first">Next in cloud security</p>
+        <h1>Cloudburst<b>Security Conclave</b></h1>
+        <p class="lede">The room where Bengaluru’s senior cloud security talent ask the questions, and leaders answer them.</p>
+        <div class="when"><span>First week of March</span><span>Bengaluru</span><span>Invite only</span></div>
+        <div class="acts"><button type="button" class="btn" data-ask="talent">Join as talent</button><a class="btn line" href="#join">Sponsor or exhibit</a></div>
+      </div>
+      <div class="cloud" id="cloud" role="img" aria-label="The Cloudburst cloud, split by a red line and filled with the 26 roles invited to the room"><img class="cl" src="logo/Cloudburst_Mark_Roles.svg" alt=""><img class="cr" src="logo/Cloudburst_Mark_Roles.svg" alt=""><img class="cs" src="logo/Cloudburst_Mark_Roles.svg" alt=""></div>
     </div>
-  </div>
-  <div class="art"><img src="logo/Cloudburst_Mark_Roles.svg" width="1350" height="840" alt="The Cloudburst cloud, split by a red line and filled with the 26 roles invited to the room"></div>
-</div></header>
-
-<div class="facts"><div class="wrap">
-  <div class="fact"><b>150</b><span>Seats, by invitation</span></div>
-  <div class="fact"><b>26</b><span>Roles invited, CISO to engineer</span></div>
-  <div class="fact"><b>4</b><span>Panels built from talent questions</span></div>
-  <div class="fact"><b>½ day</b><span>Panel, tables and a live challenge</span></div>
-</div></div>
-
-
-
-<div class="vid"><div class="wrap">
-  <div class="vbox">
-    <video id="vid" src="img/hall_7s.mp4" poster="img/hall_poster.jpg" autoplay muted loop playsinline aria-label="Seven-second video: talent arrive, raise hands, take the mic and watch a panel"></video>
-    <div class="vcap"><b>From the door to the stage.</b><span>A real Bengaluru talent room, in 7 seconds</span></div>
-    <button type="button" class="vplay" id="vplay" aria-label="Pause video">❚❚</button>
-  </div>
+    <div class="facts" id="facts">
+      <div class="fact"><b>150</b><span>Seats, by invitation</span></div>
+      <div class="fact"><b>26</b><span>Roles invited, CISO to engineer</span></div>
+      <div class="fact"><b>4</b><span>Panels built from talent questions</span></div>
+      <div class="fact"><b>½ day</b><span>Panel, tables and a live challenge</span></div>
+    </div>
+  </div></header>
+  <div class="door" id="door"><div class="mos" id="mos"></div><i class="jamb"></i><i class="jamb"></i></div>
+  <div class="room"><div class="wrap"><div class="sh"><h2 data-rv="words">From the door to the stage.</h2><p data-rv="up">A real Bengaluru talent room, in five frames.</p></div></div><div class="cuts" id="cuts" data-rv="cuts"></div></div>
 </div></div>
 
 <section id="join"><div class="wrap">
-  <div class="sh"><h2>Be part of the room</h2><div class="arrows"><button type="button" id="sPrev" aria-label="Previous card">←</button><button type="button" id="sNext" aria-label="Next card">→</button></div></div>
-  <div class="slider" id="slider" tabindex="0" aria-label="Ways to join, scroll sideways"></div>
-  <div class="dots" id="sDots"></div>
+  <div class="sh"><h2 data-rv="words">Be part of the room</h2></div>
+  <div class="stack" id="stack"></div>
 </div></section>
 
-<section id="talent"><div class="wrap">
-  <div class="sh"><h2>The talent in the room</h2><p>5 to 15+ years, from any industry, screened on the work they lead. Turn the disc to see who we are inviting, by years of experience.</p></div>
-  <div class="dz">
-    <div class="dial" id="dial">
-      <div class="ptr" aria-hidden="true"></div>
-      <div class="disc" id="disc" role="listbox" tabindex="0" aria-label="Turn to pick an area"></div>
-      <div class="hub" aria-live="polite"><b id="txName"></b><span class="seatsn"><em id="txSeats"></em> seats · <strong>all open</strong></span><div class="yb" id="txBands"></div><small class="ybl">red = seats filled so far</small></div>
-    </div>
-    <div class="card dcard">
-      <p class="cap" id="txCap"></p>
-      <span class="lbl">Roles we invite</span><div class="roles" id="txRoles"></div>
-      <span class="lbl">What they own</span><p id="txOwn"></p>
-      <span class="lbl">A question they want answered</span><p class="qline" id="txQ"></p>
-      <div class="drow"><button type="button" class="rb" id="dPrev" aria-label="Previous area">←</button><button type="button" class="rb" id="dNext" aria-label="Next area">→</button><a class="btn" href="#join-talent">Join as talent in this area</a></div>
-    </div>
+<section id="talent"><div class="hold"><div class="wrap">
+  <div class="dial" id="dial"></div>
+  <div class="side">
+    <div class="sh"><h2>The talent in the room</h2><p>5 to 15+ years, from any industry, screened on the work they lead. Each mark on the rim is one seat.</p></div>
+    <div class="area swap" id="area" aria-live="polite"></div>
+    <div class="dgo"><button type="button" class="btn line" id="dAsk" data-ask="talent">Join as talent in this area</button></div>
   </div>
-</div></section>
+</div></div></section>
 
 <section id="panels"><div class="wrap">
-  <div class="sh"><h2>Who’s on stage</h2><p>A panel is a stage discussion. Three leaders sit with one moderator, who puts the talent’s questions to them. Names go up here as each leader confirms.</p></div>
-  <div class="stage">
-    <div class="st"><b>4</b><span>Panel discussions on the day</span></div>
-    <div class="st"><b>1</b><span>Moderator runs each panel</span></div>
-    <div class="st"><b>3</b><span>Leaders answer on each panel</span></div>
-    <div class="st"><b>Q&amp;A</b><span>Every question sent in by talent</span></div>
-  </div>
-  <div class="panels" id="pnList" role="group" aria-label="Panel"></div>
-  <div class="seats">
-    <div class="card"><span class="who" id="pnN"></span><h3 id="pnH"></h3><p class="qline" id="pnQ"></p><p id="pnW" style="color:var(--soft)"></p></div>
-    <div class="seatlist" id="seatList"></div>
-  </div>
+  <div class="sh"><h2 data-rv="words">Who’s on stage</h2><p data-rv="up">On each panel, three leaders sit with one moderator, who puts the talent’s questions to them. Names go up here as each leader confirms.</p></div>
+  <div data-rv="up"><div class="tabs" id="tabs" role="tablist" aria-label="Panels"></div>
+  <div class="floor" id="floor"><div class="pan swap" id="pan" role="tabpanel" tabindex="0"></div></div></div>
 </div></section>
 
 <section id="why"><div class="wrap">
-  <div class="sh"><h2>Field notes</h2><p>What we are seeing in Bengaluru’s cloud security market, and what the talent are telling us.</p></div>
+  <div class="sh"><h2 data-rv="words">Field notes</h2><p data-rv="up">What we are seeing in Bengaluru’s cloud security market, and what the talent are telling us.</p></div>
   <div class="fn">
-    <div class="card fnv"><span class="who">Talent voices</span><p>Senior talent in Bengaluru are sending their questions to the leaders. We share what they ask, here, once the answers are counted.</p><a class="btn" href="#join-talent" style="justify-self:start">Add your question</a></div>
-    <div class="card big"><span class="who">Hiring demand</span><b>+80<i>%</i></b><p>Cloud job ads at Indian GCCs, Aug to Nov against Mar to Jun 2026</p></div>
-    <div class="card big"><span class="who">Hiring demand</span><b>+73<i>%</i></b><p>Cybersecurity job ads at Indian GCCs over the same months</p></div>
-  </div>
-  <div class="card roleshift">
-    <div><span class="who">How the roles changed, last 3 years</span><h3>From guarding the network to owning identity, cloud posture and AI risk.</h3></div>
-    <div class="shift">
-      <div><span class="lbl">Then</span><p>Firewall and network security, perimeter tools, audit checklists</p></div>
-      <div class="arr" aria-hidden="true">→</div>
-      <div><span class="lbl">Now</span><p>Cloud security architect, IAM and zero trust, DevSecOps, AI security</p></div>
-    </div>
+    <div data-rv="up"><span class="lbl">Hiring demand</span><div class="num"><span data-count="80" data-pre="+">+80</span><i>%</i></div><p>Cloud job ads at Indian GCCs, Aug to Nov against Mar to Jun 2026</p></div>
+    <div data-rv="up" style="--d:1"><span class="lbl">Hiring demand</span><div class="num"><span data-count="73" data-pre="+">+73</span><i>%</i></div><p>Cybersecurity job ads at Indian GCCs over the same months</p></div>
+    <div class="voices" data-rv="up"><div><span class="lbl">Talent voices</span><strong>0 of 500 questions in</strong><p>Senior talent in Bengaluru are sending their questions to the leaders. We share what they ask, here, once the answers are counted.</p></div><button type="button" class="btn" data-ask="talent">Add your question</button></div>
   </div>
   <p class="src">GCC figures: AIM hiring data, 2026. Talent count updates as answers come in.</p>
+  <div class="shift" id="shift"><h3 data-rv="words">From guarding the network to owning identity, cloud posture and AI risk.</h3>
+    <div class="tn"><div class="then"><span class="lbl">Three years ago</span><ul><li><span>Firewall and network security</span></li><li><span>Perimeter tools</span></li><li><span>Audit checklists</span></li></ul></div>
+    <div class="now"><span class="lbl">Now</span><ul><li>Cloud security architect</li><li>IAM and zero trust</li><li>DevSecOps</li><li>AI security</li></ul></div></div></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <div class="cloud" id="cloud2" aria-hidden="true"><img class="cl" src="logo/Cloudburst_Mark_Roles.svg" alt="" loading="lazy"><img class="cr" src="logo/Cloudburst_Mark_Roles.svg" alt="" loading="lazy"><img class="cs" src="logo/Cloudburst_Mark_Roles.svg" alt="" loading="lazy"></div>
+  <h2 data-rv="words">First week of March. Bengaluru. Invite only.</h2>
+  <button type="button" class="btn" data-ask="talent">Join as talent</button>
 </div></section>
 
 <footer id="footer"><div class="wrap">
-  <span class="brand"><img class="lgimg icon" src="logo/Cloudburst_App_Icon.svg" alt="">Cloudburst <span>Security Conclave</span></span>
-  <span class="mail">sales@weita.in</span>
-  <span>Bengaluru · First week of March · Curated by WeiTA</span>
+  <span class="brand"><img src="logo/Cloudburst_Mark_Solid_Paper.svg" alt="">Cloudburst <span>Security Conclave</span></span>
+  <a class="mail" href="mailto:sales@weita.in">sales@weita.in</a>
+  <span>Curated by WeiTA</span>
 </div></footer>
 
-<script>
-{
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const LINK = {'join-talent':'https://forms.gle/sx5cnwQtFNopoBTg7','join-sponsor':'sponsor/#sponsor','join-exhibit':'sponsor/#exhibitor'};
-const SLIDES = [
-  ['join-talent','Join as talent','img/back.jpg','Put your question to the leaders','5 to 15+ years in cloud security, DevSecOps, IAM, PAM, security architecture or AppSec. Ask the leaders and join the talent community for the room.','Ask the leaders',1],
-  ['join-sponsor','Become our sponsor','img/arrival.jpg','Be visible in the room. Meet your talent.','Your brand and your leaders in front of 150 senior cloud security people you rarely reach, on the day and in everything that comes out of it.','Sponsor the room'],
-  ['join-exhibit','Become an exhibitor','img/table.jpg','Be visible. Launch your product there.','Show, demo or launch what you build to the practitioners who use it. Tools, labs, training and gear this talent buys.','Exhibit']];
-const AREAS = [
-  ['Cloud security','img/ask.jpg','The people who keep cloud estates safe at scale',['Head of Cloud Security','Cloud Security Architect','Cloud Security Engineer','Cloud Risk Manager'],'Guardrails, posture and incident response across AWS, Azure and GCP.','What will a cloud security leader hire for in 2027 that they didn’t in 2025?'],
-  ['Identity (IAM)','img/standing.jpg','The people who decide who gets in',['IAM Lead','IAM Architect','Identity Engineer','Zero Trust Architect'],'Access for people, machines and now AI agents.','Who owns identity when AI agents act on our behalf?'],
-  ['Privileged access (PAM)','img/back.jpg','The people who guard the keys',['PAM Lead','PAM Architect','Director, Information Security'],'Admin access, secrets and the accounts attackers want most.','Where does privileged access break first when teams move fast?'],
-  ['DevSecOps','img/table.jpg','The people who put security into the pipeline',['DevSecOps Lead','Platform Security Engineer','Kubernetes Security Engineer'],'Security checks that ship with every build, without slowing it.','How much security can developers really own?'],
-  ['Security architecture','img/room.jpg','The people who design the whole picture',['Security Architect','Zero Trust Architect','Threat Modelling Lead'],'The blueprint every other team builds on.','What did the people you promoted to architect do differently?'],
-  ['AppSec','img/ask.jpg','The people who secure what gets built',['AppSec Lead','Product Security Lead','Pentest Lead'],'Code, APIs and products, before and after release.','Is AI-written code making AppSec easier or harder?']];
-const PANELS = [
-  ['Next in cloud security','Which of these will matter in your team by 2028, and what are you doing about it now?','For leaders who set cloud security direction.',[['Moderator','Cloud security leader','mod'],['CISO','Business leader'],['Head of Cloud Security','Business leader'],['Cloud Security Architect','Practitioner voice']]],
-  ['AI on both sides','Where has AI already changed how your security team works, and what did it replace?','For leaders running AI inside security teams.',[['Moderator','Security engineering leader','mod'],['VP Security Engineering','Business leader'],['Detection Engineering Lead','Practitioner voice'],['Product Security Lead','Practitioner voice']]],
-  ['The skills gap, honestly','Which skill did you struggle to hire for this year, and did you build it or buy it?','For the people who build security teams.',[['Moderator','Talent leader','mod'],['Head of Talent Acquisition','Talent leader'],['CHRO','Talent leader'],['Security Engineering Manager','Business leader']]],
-  ['Growing into architect and leader roles','What did the people you promoted to architect do differently?','For leaders who grow the next leaders.',[['Moderator','Security architecture leader','mod'],['Director, Information Security','Business leader'],['Security Architect','Practitioner voice'],['IAM Architect','Practitioner voice']]]];
-const mark = '<img src="logo/Cloudburst_Mark_Solid_Paper.svg" alt="">';
-const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-
-// Sliding cards
-const slider = $('#slider');
-slider.innerHTML = SLIDES.map(([id,w,img,h,p,a,lead])=>`<article class="slide${lead?' lead':''}" id="${id}"><div class="pic art a${SLIDES.findIndex(x=>x[0]===id)}"><img class="mk" src="logo/Cloudburst_Mark_Solid_Paper.svg" alt=""><span>${w}</span></div><div class="body"><h3>${h}</h3><p>${p}</p><a class="btn" href="${LINK[id]}"${id==='join-talent'?' target="_blank" rel="noopener"':''}>${a}</a></div></article>`).join('');
-const slides = $$('.slide');
-$('#sDots').innerHTML = slides.map((s,i)=>`<button type="button" aria-label="Card ${i+1}: ${SLIDES[i][1]}"></button>`).join('');
-const dots = $$('#sDots button');
-let cur = 0;
-const goTo = i => { i = Math.max(0, Math.min(slides.length-1, i)); slider.scrollTo({left: slides[i].offsetLeft - slider.offsetLeft, behavior: smooth()}); };
-const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ cur = slides.indexOf(e.target); dots.forEach((d,j)=>d.setAttribute('aria-current', j===cur)); } }),{root:slider,threshold:.6});
-slides.forEach(s=>io.observe(s));
-dots.forEach((d,i)=>d.addEventListener('click',()=>goTo(i)));
-$('#sPrev').addEventListener('click',()=>goTo(cur-1));
-$('#sNext').addEventListener('click',()=>goTo(cur+1));
-slider.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();goTo(cur+1)} if(e.key==='ArrowLeft'){e.preventDefault();goTo(cur-1)} });
-addEventListener('hashchange',()=>{ const i = slides.findIndex(s=>s.id===location.hash.slice(1)); if(i>=0){ $('#join').scrollIntoView({behavior:smooth()}); goTo(i); } });
-$$('a[href="#join-talent"]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); $('#join').scrollIntoView({behavior:smooth()}); goTo(0); }));
-
-// Video
-
-const vid = $('#vid'), vplay = $('#vplay');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); vplay.textContent='▶'; vplay.setAttribute('aria-label','Play video'); }
-vplay.addEventListener('click',()=>{ if(vid.paused){ vid.play().catch(()=>{}); vplay.textContent='❚❚'; vplay.setAttribute('aria-label','Pause video'); } else { vid.pause(); vplay.textContent='▶'; vplay.setAttribute('aria-label','Play video'); } });
-// Talent areas
-const BANDS = {"Cloud security": [8, 14, 13], "Identity (IAM)": [6, 10, 9], "Privileged access (PAM)": [5, 8, 7], "DevSecOps": [7, 10, 8], "Security architecture": [3, 9, 13], "AppSec": [5, 8, 7]};
-const disc = $('#disc'), N = AREAS.length, STEP = 360/N;
-disc.innerHTML = AREAS.map((a,i)=>{const t=(i*STEP-90)*Math.PI/180; return `<div class="spoke" style="transform:translate(${Math.cos(t)*40.5}cqw,${Math.sin(t)*40.5}cqw)"><button type="button" role="option" data-i="${i}">${a[0].replace(/ \(.*\)/,'').replace('Security architecture','Architecture')}</button></div>`}).join('');
-$('#dial').style.containerType='inline-size';
-let rot = 0, sel = 0;
-function area(i, turn=true){
-  sel = ((i%N)+N)%N;
-  if (turn){ let target = -sel*STEP; while(target-rot>180) target-=360; while(target-rot<-180) target+=360; rot = target; }
-  disc.style.transform = `rotate(${rot}deg)`;
-  $$('.spoke').forEach((sp,j)=>{ sp.firstElementChild.style.transform = `translate(-50%,-50%) rotate(${-rot}deg)${j===sel?' scale(1.08)':''}`; sp.firstElementChild.setAttribute('aria-selected', j===sel); });
-  const [n,img,cap,roles,own,q] = AREAS[sel];
-  $('#txName').textContent = n.replace(/ \(.*\)/,''); $('#txCap').textContent = cap; const bd = BANDS[n], tot = bd.reduce((x,y)=>x+y,0), mx = Math.max(...bd);
-  const LEFT = [1,1,1]; // seats still open per level (sample)
-  $('#txSeats').textContent = tot;
-  $('#txBands').innerHTML = [['Senior','5–8 yrs',bd[0]],['Lead','8–12 yrs',bd[1]],['Principal','12+ yrs',bd[2]]].map(([l,y,v],k)=>`<div><span>${l}<small>${y}</small></span><i><u style="width:7%"></u></i><b>${v}</b></div>`).join('');
-  $('#txRoles').innerHTML = roles.map(r=>`<span>${r}</span>`).join('');
-  $('#txOwn').textContent = own; $('#txQ').textContent = '“'+q+'”';
-}
-let auto = setInterval(()=>area(sel+1), 4000);
-const stopAuto = () => { clearInterval(auto); auto = null; };
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) stopAuto();
-disc.addEventListener('click',e=>{const b=e.target.closest('button'); if(b && !moved){ stopAuto(); area(+b.dataset.i); }});
-$('#dPrev').addEventListener('click',()=>{stopAuto(); area(sel-1)});
-$('#dNext').addEventListener('click',()=>{stopAuto(); area(sel+1)});
-disc.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();stopAuto();area(sel+1)} if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();stopAuto();area(sel-1)} });
-// drag to turn
-let dragging=false, moved=false, a0=0, r0=0;
-const ang = e => { const r = disc.getBoundingClientRect(); return Math.atan2(e.clientY-(r.top+r.height/2), e.clientX-(r.left+r.width/2))*180/Math.PI; };
-disc.addEventListener('pointerdown',e=>{ dragging=true; moved=false; a0=ang(e); r0=rot; stopAuto(); disc.classList.add('drag'); disc.setPointerCapture(e.pointerId); });
-disc.addEventListener('pointermove',e=>{ if(!dragging) return; let d=ang(e)-a0; if(d>180)d-=360; if(d<-180)d+=360; if(Math.abs(d)>3) moved=true; rot=r0+d; const near=Math.round(-rot/STEP); area(near,false); });
-const end = ()=>{ if(!dragging) return; dragging=false; disc.classList.remove('drag'); rot = Math.round(rot/STEP)*STEP; area(Math.round(-rot/STEP),false); setTimeout(()=>moved=false,0); };
-disc.addEventListener('pointerup',end); disc.addEventListener('pointercancel',end);
-area(0);
-// stop auto-turn when the section is off screen
-new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting && auto) { clearInterval(auto); auto=null; } else if(e.isIntersecting && auto===null && !touched) { auto=setInterval(()=>area(sel+1),4000); } })).observe($('#dial'));
-let touched=false; ['pointerdown','keydown'].forEach(t=>disc.addEventListener(t,()=>touched=true)); [$('#dPrev'),$('#dNext')].forEach(b=>b.addEventListener('click',()=>touched=true));
-
-// Panels
-$('#pnList').innerHTML = PANELS.map((p,i)=>`<button type="button" class="pn" data-i="${i}"><span class="n">Panel ${i+1}</span><h3>${p[0]}</h3><span class="open">1 moderator · 3 speakers</span></button>`).join('');
-function panel(i){
-  const [h,q,w,seats] = PANELS[i];
-  $$('.pn').forEach(b=>b.setAttribute('aria-pressed', b.dataset.i==i));
-  $('#pnN').textContent = 'Panel '+(i+1); $('#pnH').textContent = h; $('#pnQ').textContent = '“'+q+'”'; $('#pnW').textContent = w;
-  $('#seatList').innerHTML = seats.map(([r,k,m])=>`<div class="seat${m?' mod':''}"><span class="av">${mark}</span><span><em>${m?'Moderator':'Speaker'}</em><b>${m?k:r}</b><small>${m?'Runs the panel and the talent questions':k} · to be announced</small></span><a href="mailto:sales@weita.in?subject=${encodeURIComponent((m?'Moderate':'Speak')+' at Cloudburst: '+h)}">${m?'Moderate':'Speak'}</a></div>`).join('') + `<div class="seat" style="border-style:solid"><span class="av">${mark}</span><span><b>Know the right leader?</b><small>Nominate someone for this panel</small></span><a href="#footer">Nominate</a></div>`;
-}
-$('#pnList').addEventListener('click',e=>{const b=e.target.closest('.pn'); if(b) panel(+b.dataset.i)});
-
-// Reveal on scroll: cards slide up as they enter and back down as they leave
-document.documentElement.classList.add('js');
-const rvEls = $$('.fact,.vbox,.sh,.slide,.dial,.dcard,.st,.fn .card,.roleshift,.pn,.seats .card,.grid3 .card');
-rvEls.forEach(el=>{ el.classList.add('rv'); const k=[...el.parentElement.children].indexOf(el); el.style.transitionDelay=(Math.min(k,4)*90)+'ms'; });
-const rio = new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in', e.isIntersecting)),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-rvEls.forEach(el=>rio.observe(el));
-// Look: blue to red, Cloudburst app-icon logo (fixed)
-document.documentElement.dataset.c='bwr';
-area(0); panel(0);
-}
-</script>
+<script src="js/content.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
