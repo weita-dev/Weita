@@ -167,6 +167,7 @@ window.CB = (() => {
   [ask, mob].forEach(d => { d.addEventListener('close', lock); d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x')) d.close(); }); });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-ask]');
+    if (b && b.dataset.ask === 'survey') { e.preventDefault(); window.open(C.surveyUrl, '_blank', 'noopener'); return; }
     if (b) { e.preventDefault(); openAsk(b.dataset.ask, b.dataset.ctx, b.dataset.area); return; }
     const m = e.target.closest('.menu-b'); if (m) { mob.showModal(); lock(); return; }
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -226,7 +227,7 @@ function opening() {
 }
 
 // ---------- Ways to join ----------
-$('#stack').innerHTML = C.ways.map((w, i) => `<article class="way hov" style="--i:${i}"><div class="in"><div class="tx"><span class="who">${w.who}</span><h3>${w.h}</h3><p>${w.p}</p><button type="button" class="btn${i ? ' line' : ''}" data-ask="${w.intent}">${w.a}</button></div><div class="ph"><img src="${w.photo}" alt="" loading="lazy" style="object-position:${w.x}% 50%"></div><i class="sl"></i></div></article>`).join('');
+$('#stack').innerHTML = C.ways.map((w, i) => `<article class="way hov" style="--i:${i}"><div class="in"><div class="tx"><span class="who">${w.who}</span><h3>${w.h}</h3><p>${w.p}</p><button type="button" class="btn${i ? ' line' : ''}" data-ask="${w.survey ? 'survey' : w.intent}">${w.a}</button></div><div class="ph"><img src="${w.photo}" alt="" loading="lazy" style="object-position:${w.x}% 50%"></div><i class="sl"></i></div></article>`).join('');
 const ways = $$('.way');
 function stacking(y, vh) {
   ways.forEach((w, i) => {
