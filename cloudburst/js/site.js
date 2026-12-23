@@ -201,7 +201,7 @@ const open = $('.open'), stage = $('.stage0'), main = $('.main'), mos = $('#mos'
 const cl = $('#cloud .cl'), cr = $('#cloud .cr'), cs = $('#cloud .cs'), side = [['.t0', -1, -1], ['.t1', -1, 1], ['.t3', 1, -1], ['.t4', 1, 1]].map(([s, x, y]) => [$(s), x, y]);
 let pin = false, box = null;
 function measure() {
-  pin = !reduce && innerWidth > 860 && innerHeight >= 640;
+  pin = !reduce && innerWidth > 860 && innerHeight >= 480;
   root.classList.toggle('pin', pin);
   if (!pin) { main.removeAttribute('style'); [cl, cr, cs, tx, facts, big, ...side.map(s => s[0])].forEach(e => { e.style.transform = e.style.opacity = e.style.visibility = ''; }); hero.inert = false; return; }
   const s = stage.getBoundingClientRect(), c = $('#cloud').getBoundingClientRect(), m = slot.getBoundingClientRect(), g = mos.getBoundingClientRect();
@@ -247,7 +247,7 @@ const d = dial($('#dial'), {
 });
 const span = () => tal.offsetHeight - innerHeight, topOf = () => tal.getBoundingClientRect().top + scrollY;
 d.choose = i => wheel ? go(topOf() + (i + .5) / N * span()) : d.pick(i);
-function setWheel() { wheel = !reduce && innerWidth >= 1000 && innerHeight >= 660; tal.classList.toggle('turn', wheel); $('.hold .wrap').classList.toggle('dz', !wheel); d.at = wheel ? 90 : 0; d.disc.classList.toggle('now', wheel); if (!wheel) d.pick(Math.max(0, d.sel)); }
+function setWheel() { wheel = !reduce && innerWidth >= 1000 && innerHeight >= 480; tal.classList.toggle('turn', wheel); $('.hold .wrap').classList.toggle('dz', !wheel); d.at = wheel ? 90 : 0; d.disc.classList.toggle('now', wheel); if (!wheel) d.pick(Math.max(0, d.sel)); }
 function turning() {
   if (!wheel) return; const f = pinned(tal) * N, i = Math.min(N - 1, Math.floor(f)), t = clamp(f - i);
   // each area rests in the middle of its stretch, and the disc turns between them
