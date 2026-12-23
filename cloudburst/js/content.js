@@ -14,7 +14,7 @@ window.CONTENT = {
     { src: 'img/room/stage.jpg', label: 'Bring your question', alt: 'The hall set with round tables, the question for the leaders on the screen', x: 58 }
   ],
   ways: [
-    { intent: 'talent', who: 'Join as talent', photo: 'img/room/ask.jpg', x: 42, h: 'Put your question to the leaders', p: '5 to 15+ years in cloud security, DevSecOps, IAM, PAM, security architecture or AppSec. Ask the leaders and join the talent community for the room.', a: 'Ask the leaders', survey: true },
+    { intent: 'talent', who: 'Join as talent', photo: 'img/room/ask.jpg', x: 42, h: 'Put your question to the leaders', p: '5 to 15+ years in cloud security, DevSecOps, IAM, PAM, security architecture or AppSec. Ask the leaders. Our team reaches out if your profile fits the room.', a: 'Ask the leaders', survey: true },
     { intent: 'sponsor', who: 'Become our sponsor', photo: 'img/room/table.jpg', x: 47, h: 'Be visible in the room. Meet your talent.', p: 'Your brand and your leaders in front of 150 senior cloud security people you rarely reach, on the day and in everything that comes out of it.', a: 'Sponsor the room' },
     { intent: 'exhibit', who: 'Become an exhibitor', photo: 'img/room/arrive.jpg', x: 44, h: 'Be visible. Launch your product there.', p: 'Show, demo or launch what you build to the practitioners who use it. Tools, labs, training and gear this talent buys.', a: 'Exhibit' }
   ],
