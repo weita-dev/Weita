@@ -67,7 +67,7 @@ function load() {
 
 const brand = (big) => big
   ? `<span class="cb-brand-big"><span class="cb-word">Cloudburst<b>Security Conclave</b></span><img src="img/mark-roles.svg" width="1350" height="840" alt="The Cloudburst cloud, split by a red line and filled with the 26 roles invited to the room"></span>`
-  : `<span class="cb-brand"><img class="cb-mark" src="img/app-icon.svg" width="32" height="32" alt=""><span><b>Cloudburst</b> Security Conclave</span></span>`;
+  : `<span class="cb-brand"><img class="cb-mark" src="img/mark-roles.svg" alt=""><span><b>Cloudburst</b> Security Conclave</span></span>`;
 const foot = () => `<footer class="cb-foot"><span>Bengaluru · First week of March</span><span>Curated by WeiTA</span></footer>`;
 const err = (k) => (S.errors[k] ? `<p class="cb-err" id="e-${k}">${esc(S.errors[k])}</p>` : '');
 

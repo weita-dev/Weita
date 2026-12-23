@@ -26,7 +26,7 @@ img{display:block;max-width:100%}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:100%}
 .brand{display:flex;align-items:center;gap:10px;font:600 16px var(--head);text-decoration:none;flex:none}
 .brand img{width:auto;height:24px}
-.brand img.appicon{width:32px;height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.brand img.mk{height:34px;width:auto}
 .brand span{color:var(--mist);font-weight:500}
 .nl{display:flex;gap:26px;margin-left:auto;font-size:14px}
 .nl a{position:relative;text-decoration:none;color:var(--soft);padding:10px 0;transition:color .2s}
@@ -290,7 +290,7 @@ section{padding:clamp(80px,10vw,150px) 0}
 .pan .w{color:var(--soft);margin-top:18px;font-size:17px}
 .seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(28px,5vw,64px)}
 .seat{display:flex;flex-direction:column;padding:20px;border-radius:18px;background:rgba(255,255,255,.07);min-height:236px;transition:transform .6s var(--out),background .4s}
-.seat img{width:32px;height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.seat img{width:56px;height:auto}
 .seat em{font:500 13px var(--mono);font-style:normal;color:var(--dot);margin-top:26px}
 .seat b{font:600 19px/1.2 var(--head);margin-top:4px}
 .seat span{font-size:14px;color:var(--soft);margin-top:4px}

@@ -35,7 +35,7 @@ a { color: inherit; }
 .cb-word { display: block; font: 700 clamp(44px, 12vw, 64px)/.95 var(--head); letter-spacing: -.02em; }
 .cb-word b { display: block; font-weight: 500; font-size: .4em; letter-spacing: .16em; text-transform: uppercase; color: var(--mist, #A9A6C9); margin-top: 10px; }
 .cb-brand-big img { width: 100%; max-width: 420px; height: auto; display: block; margin-top: 18px; filter: drop-shadow(0 30px 60px rgba(0,0,0,.45)); }
-.cb-mark { width: 32px; height: 32px; flex: none; border-radius: 8px; box-shadow: 0 0 0 1px rgba(244,241,236,.25); }
+.cb-mark { height: 34px; width: auto; flex: none; }
 
 /* Hero */
 .cb-hero { position: relative; color: var(--paper); }
