@@ -26,6 +26,7 @@ img{display:block;max-width:100%}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:100%}
 .brand{display:flex;align-items:center;gap:10px;font:600 16px var(--head);text-decoration:none;flex:none}
 .brand img{width:auto;height:24px}
+.brand img.appicon{width:32px;height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 .brand span{color:var(--mist);font-weight:500}
 .nl{display:flex;gap:26px;margin-left:auto;font-size:14px}
 .nl a{position:relative;text-decoration:none;color:var(--soft);padding:10px 0;transition:color .2s}
