@@ -99,7 +99,7 @@ window.CB = (() => {
     api.mark = i => {
       if (i === api.sel) return; api.sel = i;
       btn.forEach((b, j) => b.setAttribute('aria-selected', j === i)); lines.forEach(l => l.classList.toggle('on', +l.dataset.a === i));
-      num.textContent = seats[i]; sub.innerHTML = 'seats,<br>all open'; onPick && onPick(A[i], i, seats[i]);
+      num.textContent = seats[i]; sub.textContent = 'seats'; onPick && onPick(A[i], i, seats[i]);
     };
     api.pick = i => { i = (i + A.length) % A.length; let t = api.at - mid[i]; while (t - api.rot > 180) t -= 360; while (t - api.rot < -180) t += 360; disc.classList.remove('now'); api.turn(t); api.mark(i); };
     let drag = false, moved = false, prev = 0, v = 0, lt = 0;
@@ -227,7 +227,7 @@ function opening() {
 }
 
 // ---------- Ways to join ----------
-$('#stack').innerHTML = C.ways.map((w, i) => `<article class="way hov" style="--i:${i}"><div class="in"><div class="tx"><span class="who">${w.who}</span><h3>${w.h}</h3><p>${w.p}</p><button type="button" class="btn${i ? ' line' : ''}" data-ask="${w.survey ? 'survey' : w.intent}">${w.a}</button></div><div class="ph"><img src="${w.photo}" alt="" loading="lazy" style="object-position:${w.x}% 50%"></div><i class="sl"></i></div></article>`).join('');
+$('#stack').innerHTML = C.ways.map((w, i) => `<article class="way hov" style="--i:${i}"><div class="in"><div class="tx"><span class="who">${w.who}</span><h3>${w.h}</h3><p>${w.p}</p><button type="button" class="btn" data-ask="${w.survey ? 'survey' : w.intent}">${w.a}</button></div><div class="ph"><img src="${w.photo}" alt="" loading="lazy" style="object-position:${w.x}% 50%"></div><i class="sl"></i></div></article>`).join('');
 const ways = $$('.way');
 function stacking(y, vh) {
   ways.forEach((w, i) => {
@@ -262,7 +262,7 @@ const tabs = $$('#tabs button');
 function panel(i, focus) {
   const p = C.panels[i], c = `Panel ${i + 1}: ${p.h}`; tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; }); if (focus) { tabs[i].focus(); }
   $('#pan').setAttribute('aria-labelledby', 'tab' + i);
-  swap($('#pan'), `<blockquote>“${p.q}”</blockquote><p class="w">${p.w}</p><div class="seats">${p.seats.map(([r, k], j) => `<div class="seat"><img src="logo/Cloudburst_Mark_Solid_Paper.svg" alt=""><em>${j ? 'Speaker' : 'Moderator'}</em><b>${r}</b><span>${j ? k : 'Runs the panel'}, to be announced</span><button type="button" class="btn line sm" data-ask="${j ? 'speak' : 'moderate'}" data-ctx="${c}. Seat: ${j ? r : 'Moderator'}">${j ? 'Speak' : 'Moderate'}</button></div>`).join('')}</div><div class="nom"><span>Know the right leader?</span><button type="button" class="btn line sm" data-ask="nominate" data-ctx="${c}">Nominate someone</button></div>`);
+  swap($('#pan'), `<blockquote>“${p.q}”</blockquote><p class="w">${p.w}</p><div class="seats">${p.seats.map(([r, k], j) => `<div class="seat"><img class="seat-ic" src="logo/app-icon.svg" alt=""><em>${j ? 'Speaker' : 'Moderator'}</em><b>${r}</b><span>${j ? k : 'Runs the panel'}, to be announced</span><button type="button" class="btn sm" data-ask="${j ? 'speak' : 'moderate'}" data-ctx="${c}. Seat: ${j ? r : 'Moderator'}">${j ? 'Speak' : 'Moderate'}</button></div>`).join('')}</div><div class="nom"><span>Know the right leader?</span><button type="button" class="btn sm" data-ask="nominate" data-ctx="${c}">Nominate someone</button></div>`);
 }
 tabs.forEach((t, i) => { t.addEventListener('click', () => panel(i)); t.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); panel((i + k + 4) % 4, true); } }); });
 panel(0);

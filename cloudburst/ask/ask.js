@@ -102,7 +102,7 @@ function intro() {
       <h1>What should we ask the leaders of <em>cloud security</em>?</h1>
       <p class="cb-lede">In March, the people who lead cloud security in Bengaluru take the stage. The questions come from you, the people doing the work. Tell us what they should answer.</p>
       <button type="button" class="cb-go cb-go-big" data-act="start">Ask your question</button>
-      <p class="cb-note">Two minutes · No sign-up · No personal details unless you would like an invitation</p>
+      <p class="cb-note">Two minutes · No sign-up · Only your email is needed</p>
     </div>
   </section>
   <main class="cb-wrap">
@@ -167,6 +167,9 @@ function step5() {
     <h1 tabindex="-1">Would you like an invitation to the room?</h1>
     <p class="cb-sub">First week of March in Bengaluru. Seats are by invitation only.</p>
     ${chips('coming', [['yes', 'Yes, please consider me'], ['maybe', 'Maybe'], ['no', 'Not this time']])}${err('coming')}
+    ${S.a.coming === 'no' ? `<div class="cb-seat">
+      ${f('email', 'Email', 'type="email" autocomplete="email" maxlength="200"', '<span class="cb-note">Only to share what the leaders answered. Nothing else.</span>')}
+    </div>` : ''}
     ${seat ? `<div class="cb-seat">
       <p class="cb-sub">So we can reach you. Only the curation team sees this.</p>
       ${f('full_name', 'Your name', 'autocomplete="name" maxlength="120"')}
@@ -236,9 +239,9 @@ function check() {
   if (S.step === 4 && !S.a.topic) e.topic = 'Please pick one';
   if (S.step === 6) {
     if (!S.a.coming) e.coming = 'Please pick one';
+    if (S.a.coming && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.p.email.trim())) e.email = 'Please check your email';
     if (S.a.coming === 'yes' || S.a.coming === 'maybe') {
       if (!S.p.full_name.trim()) e.full_name = 'Please add your name';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.p.email.trim())) e.email = 'Please check your email';
       if (!S.p.linkedin_url.trim()) e.linkedin_url = 'Please add your LinkedIn';
       if (S.a.coming === 'yes' && S.p.phone.replace(/[^0-9]/g, '').length < 10) e.phone = 'Please add your mobile number';
       if (!S.consent) e.consent = 'Please tick the box so we can keep your details';
@@ -269,12 +272,18 @@ async function send() {
     if (S.preview) throw new Error('not-open');
     {
       await api('ask_leaders', {
-        p: { ...S.a, changing: S.a.changing.slice(0, 2), gap: pick('gap'), whatsapp: S.a.coming === 'yes' && S.whatsapp },
-        p_source: SOURCE,
-        p_profile: seat ? { ...S.p, full_name: S.p.full_name.trim(), email: S.p.email.trim(), linkedin_url: linkedin(S.p.linkedin_url),
-          phone: S.a.coming === 'yes' ? S.p.phone.trim() : '' } : null,
-        p_consent: seat && S.consent,
-        p_consent_text: seat ? CONSENT + (S.a.coming === 'yes' && S.whatsapp ? ' ' + WHATSAPP : '') : null
+        p: {
+          area: S.a.area === 'other' ? 'Other: ' + S.a.area_other.trim().slice(0, 60) : S.a.area,
+          years: S.a.years, changing: S.a.changing.slice(0, 2), changing_note: S.a.changing_note, gap: pick('gap'),
+          topic: S.a.topic, question: S.a.question, coming: S.a.coming,
+          email: S.p.email.trim(),
+          full_name: seat ? S.p.full_name.trim() : '',
+          phone: S.a.coming === 'yes' ? S.p.phone.trim() : '',
+          linkedin_url: seat ? linkedin(S.p.linkedin_url) : '',
+          whatsapp: S.a.coming === 'yes' && S.whatsapp,
+          consent_text: seat ? CONSENT + (S.a.coming === 'yes' && S.whatsapp ? ' ' + WHATSAPP : '') : 'Email kept only to share the answers.'
+        },
+        p_source: SOURCE
       });
     }
     S.sending = false;
