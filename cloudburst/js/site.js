@@ -167,7 +167,7 @@ window.CB = (() => {
   [ask, mob].forEach(d => { d.addEventListener('close', lock); d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x')) d.close(); }); });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-ask]');
-    if (b && b.dataset.ask === 'survey') { e.preventDefault(); window.open(C.surveyUrl, '_blank', 'noopener'); return; }
+    if (b && b.dataset.ask === 'survey') { e.preventDefault(); location.href = C.surveyUrl; return; }
     if (b) { e.preventDefault(); openAsk(b.dataset.ask, b.dataset.ctx, b.dataset.area); return; }
     const m = e.target.closest('.menu-b'); if (m) { mob.showModal(); lock(); return; }
     const a = e.target.closest('a[href^="#"]'); if (!a) return;

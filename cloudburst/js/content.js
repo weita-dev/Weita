@@ -5,7 +5,7 @@ window.CONTENT = {
   formEndpoint: '',
   mail: 'sales@weita.in',
   /* Ask the leaders survey (Google Form). Buttons marked data-ask="survey" open it in a new tab. */
-  surveyUrl: 'https://forms.gle/sx5cnwQtFNopoBTg7',
+  surveyUrl: 'ask/',
   photos: [
     { src: 'img/room/arrive.jpg', label: 'Arrive', alt: 'Talent checking in at the registration desk', x: 44 },
     { src: 'img/room/table.jpg', label: 'Find your table', alt: 'Two people talking in a hall set with round tables, Cloudburst on the screen', x: 47 },
