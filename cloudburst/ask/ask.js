@@ -264,6 +264,13 @@ function linkedin(v) {
 
 function pick(k) { return S.a[k] === 'Other' ? 'Other: ' + S.a[k + '_other'].trim().slice(0, 60) : S.a[k]; }
 
+// cloudburst_ask saves the answer and keeps a copy for the portal. Until that
+// function is set up on the website's Supabase, the answer goes to ask_leaders as before.
+async function askCopy(args) {
+  try { return await api('cloudburst_ask', args); }
+  catch (e) { if (e && (e.code === 'PGRST202' || e.code === '42883')) return api('ask_leaders', args); throw e; }
+}
+
 async function send() {
   S.sending = true;
   draw();
@@ -271,7 +278,7 @@ async function send() {
   try {
     if (S.preview) throw new Error('not-open');
     {
-      await api('ask_leaders', {
+      await askCopy({
         p: {
           area: S.a.area === 'other' ? 'Other: ' + S.a.area_other.trim().slice(0, 60) : S.a.area,
           years: S.a.years, changing: S.a.changing.slice(0, 2), changing_note: S.a.changing_note, gap: pick('gap'),

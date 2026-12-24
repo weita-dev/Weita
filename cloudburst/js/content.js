@@ -1,10 +1,12 @@
 /* Copy for the cards, disc and panels, plus the two settings the forms use. */
 window.CONTENT = {
-  /* Backend: put the form URL here. Every form is then sent to it as JSON (see README.txt).
-     While it is empty, the forms open a ready-to-send email to the address below. */
-  formEndpoint: '',
+  /* Where the forms save: the website's own Supabase (weita-website), public values only.
+     The publishable key can only call api.cloudburst_interest and api.cloudburst_ask
+     (see db/website_cloudburst_intake.sql). The portal copies sign-ups in from there. */
+  intake: { url: 'https://rkbikkwkxyububaiiyxx.supabase.co', key: 'sb_publishable_yMMI7Td1kIWcaadK2yptmQ_4-kBN_rD' },
+  /* Shown only if a form cannot send. */
   mail: 'sales@weita.in',
-  /* Ask the leaders survey (Google Form). Buttons marked data-ask="survey" open it in a new tab. */
+  /* Ask the leaders, the talent form. Every "Join as talent" button opens it. */
   surveyUrl: 'ask/',
   photos: [
     { src: 'img/room/arrive.jpg', label: 'Arrive', alt: 'Talent checking in at the registration desk', x: 44 },
