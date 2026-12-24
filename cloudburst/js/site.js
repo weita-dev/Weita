@@ -154,6 +154,7 @@ window.CB = (() => {
     <div class="top"><span class="lbl" id="askW"></span><button type="button" class="x" aria-label="Close">×</button></div>
     <h2 id="askT"></h2><p class="note" id="askC"></p>
     <div class="two"><label>Name<input name="name" autocomplete="name" required maxlength="120"></label><label>Role and company<input name="role" autocomplete="organization-title" maxlength="160"></label></div>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
     <label>Work email<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" placeholder="you@company.com"></label>
     <label><span id="askL"></span><textarea name="msg" maxlength="1000"></textarea></label>
     <p class="bad" role="alert" hidden></p>
@@ -175,6 +176,7 @@ window.CB = (() => {
     e.preventDefault();
     const bad = $('.bad', ask), b = $('.send', ask), email = F.email.value.trim();
     const say = m => { bad.textContent = m; bad.hidden = false; };
+    if (F.website.value) { F.hidden = true; $('.done', ask).hidden = false; return; } // a bot filled the hidden field
     if (!F.name.value.trim()) return say('Please add your name.');
     if (!workEmail(email)) return say('Please use your work email, not a personal one.');
     if (F.msg.required && !F.msg.value.trim()) return say('Please tell us who to invite.');
@@ -182,7 +184,7 @@ window.CB = (() => {
     try {
       await intake({ kind: intent, name: F.name.value.trim(), role: F.role.value.trim(), email, message: F.msg.value.trim(), context: ctx });
       F.reset(); F.hidden = true; $('.done', ask).hidden = false; $('.done h2', ask).focus();
-    } catch (err) { say(/work email/i.test(err.message) ? 'Please use your work email, not a personal one.' : `That did not send. Please try again, or write to ${C.mail}.`); }
+    } catch (err) { say(/work email/i.test(err.message) ? 'Please use your work email, not a personal one.' : /too many/i.test(err.message) ? 'Too many sign-ups just now. Please try again later.' : `That did not send. Please try again, or write to ${C.mail}.`); }
     b.disabled = false; b.textContent = 'Send';
   });
   // The walkthrough strips: one work email, what they are interested in, we reach back.
@@ -190,10 +192,11 @@ window.CB = (() => {
     e.preventDefault();
     const email = f.email.value.trim(), msg = $('.wt-msg', f), b = $('button', f);
     const say = (m, ok) => { msg.textContent = m; msg.hidden = false; msg.classList.toggle('ok', !!ok); };
+    if (f.website.value) return say('Thank you. We will reach back with the walkthrough.', true); // a bot filled the hidden field
     if (!workEmail(email)) return say('Please use your work email, not a personal one.');
     b.disabled = true;
     try { await intake({ kind: 'walkthrough', email, interest: f.interest.value }); f.email.value = ''; say('Thank you. We will reach back with the walkthrough.', true); }
-    catch (err) { say(/work email/i.test(err.message) ? 'Please use your work email, not a personal one.' : `That did not send. Please try again, or write to ${C.mail}.`); }
+    catch (err) { say(/work email/i.test(err.message) ? 'Please use your work email, not a personal one.' : /too many/i.test(err.message) ? 'Too many sign-ups just now. Please try again later.' : `That did not send. Please try again, or write to ${C.mail}.`); }
     b.disabled = false;
   }));
   // A post link can open a form straight away.

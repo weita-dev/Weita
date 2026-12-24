@@ -44,6 +44,7 @@ create table if not exists public.cloudburst_interest (
   source text check (source is null or source ~ '^[a-z0-9][a-z0-9-]{0,39}$'),
   copied_at timestamptz
 );
+create index if not exists cloudburst_interest_recent_idx on public.cloudburst_interest (created_at);
 create index if not exists cloudburst_interest_pending_idx on public.cloudburst_interest (id) where copied_at is null;
 alter table public.cloudburst_interest enable row level security;
 revoke all on public.cloudburst_interest from anon, authenticated;
@@ -77,6 +78,11 @@ begin
   end if;
   if v_kind <> 'walkthrough' and nullif(trim(p ->> 'name'), '') is null then
     raise exception 'Please add your name';
+  end if;
+  -- Spam guards: at most 5 sign-ups per email a day, 60 an hour across the page.
+  if (select count(*) from public.cloudburst_interest where email = v_email and created_at > now() - interval '1 day') >= 5
+     or (select count(*) from public.cloudburst_interest where created_at > now() - interval '1 hour') >= 60 then
+    raise exception 'Too many sign-ups just now. Please try again later';
   end if;
   -- The same person pressing Send twice in a minute counts once.
   if exists (select 1 from public.cloudburst_interest

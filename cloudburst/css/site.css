@@ -348,3 +348,4 @@ footer a.mail{font:600 16px var(--head);color:var(--paper);text-underline-offset
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .end .wt{max-width:980px;margin-inline:auto}
 @media(max-width:860px){.wt{grid-template-columns:1fr}.wt-in{grid-template-columns:1fr}}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
