@@ -122,53 +122,92 @@ window.CB = (() => {
   const bands = a => { const m = Math.max(...C.areas.flatMap(x => x.bands)); return `<ul class="bands">${C.bandNames.map(([n, y], i) => `<li><span>${n}<small>${y}</small></span><i><u style="transform:scaleX(${a.bands[i] / m})"></u></i><b>${a.bands[i]}</b></li>`).join('')}</ul>`; };
   const roles = a => `<ul class="roles">${a.roles.map(r => `<li>${r}</li>`).join('')}</ul>`;
 
-  /* ---------- Forms: post to CONTENT.formEndpoint, or open an email while that is empty ---------- */
+  /* ---------- Forms: every pop-up saves straight to the website's Supabase ----------
+     Talent go to Ask the leaders (ask/). Sponsor, exhibit, speak, moderate, nominate and
+     the walkthrough strip call api.cloudburst_interest. The ?src= tag of the post link is
+     kept for the visit, so the portal shows which post sent each person.
+     ?join=talent|sponsor|exhibit|speak|moderate|nominate|walkthrough opens that form on arrival. */
+  const qs = new URLSearchParams(location.search);
+  const SRC = (() => {
+    const clean = v => (v || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || null;
+    let v = clean(qs.get('src'));
+    try { if (v) sessionStorage.setItem('cb-src', v); else v = clean(sessionStorage.getItem('cb-src')); } catch (e) { /* private mode */ }
+    return v;
+  })();
+  const toTalent = () => { location.href = C.surveyUrl + (SRC ? '?src=' + SRC : ''); };
+  const FREE = /@(gmail|googlemail|yahoo|ymail|rocketmail|outlook|hotmail|live|msn|icloud|me|mac|aol|proton|protonmail|pm|zoho|zohomail|rediffmail|rediff|gmx|mail|yandex|tutanota|tuta|hey|fastmail|inbox)\.[a-z.]+$/i;
+  const workEmail = e => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e) && !FREE.test(e);
+  async function intake(p) {
+    const r = await fetch(`${C.intake.url}/rest/v1/rpc/cloudburst_interest`, {
+      method: 'POST',
+      headers: { apikey: C.intake.key, authorization: `Bearer ${C.intake.key}`, 'content-type': 'application/json', 'content-profile': 'api' },
+      body: JSON.stringify({ p, p_source: SRC })
+    });
+    if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) { /* not json */ } throw new Error(m || String(r.status)); }
+  }
   const T = {
-    talent: ['Join as talent', 'Put your question to the leaders'], sponsor: ['Become our sponsor', 'Be visible in the room. Meet your talent.'], exhibit: ['Become an exhibitor', 'Be visible. Launch your product there.'],
+    sponsor: ['Become our sponsor', 'Be visible in the room. Meet your talent.'], exhibit: ['Become an exhibitor', 'Be visible. Launch your product there.'],
     speak: ['Speak', 'Take a seat on the panel'], moderate: ['Moderate', 'Run the panel'], nominate: ['Nominate', 'Know the right leader?']
   };
   document.body.insertAdjacentHTML('beforeend', `
-  <dialog class="ask" aria-labelledby="askT"><form method="dialog">
+  <dialog class="ask" aria-labelledby="askT"><form novalidate>
     <div class="top"><span class="lbl" id="askW"></span><button type="button" class="x" aria-label="Close">×</button></div>
     <h2 id="askT"></h2><p class="note" id="askC"></p>
-    <div class="two"><label>Name<input name="name" autocomplete="name" required></label><label>Role and company<input name="role" autocomplete="organization-title" required></label></div>
-    <div class="two" data-t><label>Area<select name="area">${C.areas.map(a => `<option>${a.name}</option>`).join('')}</select></label><label>Experience<select name="yrs">${C.bandNames.map(b => `<option>${b[1].replace('yrs', 'years')}</option>`).join('')}</select></label></div>
-    <label><span id="askL"></span><textarea name="msg" required></textarea></label>
+    <div class="two"><label>Name<input name="name" autocomplete="name" required maxlength="120"></label><label>Role and company<input name="role" autocomplete="organization-title" maxlength="160"></label></div>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label>Work email<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" placeholder="you@company.com"></label>
+    <label><span id="askL"></span><textarea name="msg" maxlength="1000"></textarea></label>
     <p class="bad" role="alert" hidden></p>
-    <button class="btn send" style="align-self:flex-start">${C.formEndpoint ? 'Send' : 'Write the email'}</button>
-    ${C.formEndpoint ? '' : `<p class="note">Opens a ready-to-send email to ${C.mail} in your mail app. Nothing goes out until you send it.</p>`}
-  </form><div class="done" hidden><div class="top"><span></span><button type="button" class="x" aria-label="Close">×</button></div><h2 tabindex="-1">Thank you. We have your details.</h2></div></dialog>
+    <button class="btn send" style="align-self:flex-start">Send</button>
+    <p class="note">We reach back on your work email. Nothing is shared outside the Cloudburst team.</p>
+  </form><div class="done" hidden><div class="top"><span></span><button type="button" class="x" aria-label="Close">×</button></div><h2 tabindex="-1">Thank you. We have your details.</h2><p class="note">Our team will reach back on your work email.</p></div></dialog>
   <dialog class="mob" aria-label="Menu"><nav><button type="button" class="x" aria-label="Close menu">×</button>${$$('.nl a').map(a => `<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('')}<button type="button" class="btn" data-ask="talent">Join as talent</button></nav></dialog>`);
-  const ask = $('.ask'), mob = $('.mob'), F = $('form', ask); let intent = 'talent', ctx = '';
+  const ask = $('.ask'), mob = $('.mob'), F = $('form', ask); let intent = 'sponsor', ctx = '';
   const lock = () => { root.style.overflow = $('dialog[open]') ? 'hidden' : ''; };
-  function openAsk(i, c = '', area) {
-    intent = i; ctx = c; if (mob.open) mob.close(); $('#askW').textContent = T[i][0]; $('#askT').textContent = T[i][1]; $('#askC').textContent = c; $('#askC').hidden = !c;
-    const tal = i === 'talent'; $('[data-t]', ask).hidden = !tal; $('#askL').textContent = tal ? 'Your question' : i === 'nominate' ? 'Who should we invite, and why?' : 'Your message';
+  function openAsk(i, c = '') {
+    if (i === 'talent' || i === 'survey' || !T[i]) { toTalent(); return; }
+    intent = i; ctx = c || ''; if (mob.open) mob.close(); $('#askW').textContent = T[i][0]; $('#askT').textContent = T[i][1]; $('#askC').textContent = ctx; $('#askC').hidden = !ctx;
+    $('#askL').textContent = i === 'nominate' ? 'Who should we invite, and why?' : 'Anything we should know (optional)';
+    F.msg.required = i === 'nominate';
     F.hidden = false; $('.done', ask).hidden = true; $('.bad', ask).hidden = true;
-    if (area != null) F.area.selectedIndex = area; hint(); stop(); ask.showModal(); lock(); F.name.focus();
+    stop(); ask.showModal(); lock(); F.name.focus();
   }
-  const hint = () => { F.msg.placeholder = intent === 'talent' ? 'For example: ' + C.areas[F.area.selectedIndex].q : ''; };
-  F.area.addEventListener('change', hint);
   F.addEventListener('submit', async e => {
-    e.preventDefault(); const tal = intent === 'talent';
-    const data = { type: intent, name: F.name.value.trim(), role: F.role.value.trim(), message: F.msg.value.trim(), ...(tal && { area: F.area.value, experience: F.yrs.value }), ...(ctx && { context: ctx }) };
-    if (!C.formEndpoint) {
-      const body = [`Name: ${data.name}`, `Role and company: ${data.role}`, ...(tal ? [`Area: ${data.area}`, `Experience: ${data.experience}`] : []), ...(ctx ? [ctx] : []), '', data.message].join('\r\n');
-      location.href = `mailto:${C.mail}?subject=${encodeURIComponent('Cloudburst: ' + T[intent][0])}&body=${encodeURIComponent(body)}`; return;
-    }
-    const b = $('.send', ask), bad = $('.bad', ask); b.disabled = true; b.textContent = 'Sending'; bad.hidden = true;
+    e.preventDefault();
+    const bad = $('.bad', ask), b = $('.send', ask), email = F.email.value.trim();
+    const say = m => { bad.textContent = m; bad.hidden = false; };
+    if (F.website.value) { F.hidden = true; $('.done', ask).hidden = false; return; } // a bot filled the hidden field
+    if (!F.name.value.trim()) return say('Please add your name.');
+    if (!workEmail(email)) return say('Please use your work email, not a personal one.');
+    if (F.msg.required && !F.msg.value.trim()) return say('Please tell us who to invite.');
+    b.disabled = true; b.textContent = 'Sending'; bad.hidden = true;
     try {
-      const r = await fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      if (!r.ok) throw new Error(r.status);
+      await intake({ kind: intent, name: F.name.value.trim(), role: F.role.value.trim(), email, message: F.msg.value.trim(), context: ctx });
       F.reset(); F.hidden = true; $('.done', ask).hidden = false; $('.done h2', ask).focus();
-    } catch (err) { bad.textContent = `That did not send. Please try again, or write to ${C.mail}.`; bad.hidden = false; }
+    } catch (err) { say(/work email/i.test(err.message) ? 'Please use your work email, not a personal one.' : /too many/i.test(err.message) ? 'Too many sign-ups just now. Please try again later.' : `That did not send. Please try again, or write to ${C.mail}.`); }
     b.disabled = false; b.textContent = 'Send';
   });
+  // The walkthrough strips: one work email, what they are interested in, we reach back.
+  $$('.wt').forEach(f => f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = f.email.value.trim(), msg = $('.wt-msg', f), b = $('button', f);
+    const say = (m, ok) => { msg.textContent = m; msg.hidden = false; msg.classList.toggle('ok', !!ok); };
+    if (f.website.value) return say('Thank you. We will reach back with the walkthrough.', true); // a bot filled the hidden field
+    if (!workEmail(email)) return say('Please use your work email, not a personal one.');
+    b.disabled = true;
+    try { await intake({ kind: 'walkthrough', email, interest: f.interest.value }); f.email.value = ''; say('Thank you. We will reach back with the walkthrough.', true); }
+    catch (err) { say(/work email/i.test(err.message) ? 'Please use your work email, not a personal one.' : /too many/i.test(err.message) ? 'Too many sign-ups just now. Please try again later.' : `That did not send. Please try again, or write to ${C.mail}.`); }
+    b.disabled = false;
+  }));
+  // A post link can open a form straight away.
+  const JOIN = (qs.get('join') || '').toLowerCase();
+  if (JOIN === 'talent') toTalent();
+  else if (JOIN === 'walkthrough') addEventListener('load', () => { const w = $('#walkthrough'); if (w) { w.scrollIntoView(); setTimeout(() => $('input', w).focus({ preventScroll: true }), 300); } });
+  else if (T[JOIN]) addEventListener('load', () => openAsk(JOIN));
   [ask, mob].forEach(d => { d.addEventListener('close', lock); d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x')) d.close(); }); });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-ask]');
-    if (b && b.dataset.ask === 'survey') { e.preventDefault(); location.href = C.surveyUrl; return; }
-    if (b) { e.preventDefault(); openAsk(b.dataset.ask, b.dataset.ctx, b.dataset.area); return; }
+    if (b) { e.preventDefault(); openAsk(b.dataset.ask, b.dataset.ctx); return; }
     const m = e.target.closest('.menu-b'); if (m) { mob.showModal(); lock(); return; }
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const t = a.hash.length > 1 && $(a.hash); if (!t) return; e.preventDefault(); if (mob.open) mob.close(); history.pushState(null, '', a.hash); go(a.hash === '#top' ? 0 : t, true);
