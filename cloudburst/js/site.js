@@ -126,7 +126,8 @@ window.CB = (() => {
      Talent go to Ask the leaders (ask/). Sponsor, exhibit, speak, moderate, nominate and
      the walkthrough strip call api.cloudburst_interest. The ?src= tag of the post link is
      kept for the visit, so the portal shows which post sent each person.
-     ?join=talent|sponsor|exhibit|speak|moderate|nominate|walkthrough opens that form on arrival. */
+     ?join=talent|sponsor|exhibit|speak|moderate|nominate|walkthrough opens that form on arrival.
+     Sponsor and exhibit go to their own pages (sponsor/, exhibit/). */
   const qs = new URLSearchParams(location.search);
   const SRC = (() => {
     const clean = v => (v || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || null;
@@ -135,6 +136,9 @@ window.CB = (() => {
     return v;
   })();
   const toTalent = () => { location.href = C.surveyUrl + (SRC ? '?src=' + SRC : ''); };
+  // Sponsors and exhibitors have their own pages with the form on them.
+  const PAGE = { sponsor: 'sponsor/', exhibit: 'exhibit/' };
+  const toPage = i => { location.href = PAGE[i] + (SRC ? '?src=' + SRC : ''); };
   const FREE = /@(gmail|googlemail|yahoo|ymail|rocketmail|outlook|hotmail|live|msn|icloud|me|mac|aol|proton|protonmail|pm|zoho|zohomail|rediffmail|rediff|gmx|mail|yandex|tutanota|tuta|hey|fastmail|inbox)\.[a-z.]+$/i;
   const workEmail = e => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e) && !FREE.test(e);
   async function intake(p) {
@@ -158,7 +162,7 @@ window.CB = (() => {
     <label>Work email<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" placeholder="you@company.com"></label>
     <label><span id="askL"></span><textarea name="msg" maxlength="1000"></textarea></label>
     <p class="bad" role="alert" hidden></p>
-    <button class="btn send" style="align-self:flex-start">Send</button>
+    <button class="btn send" style="align-self:flex-start">Submit</button>
     <p class="note">We reach back on your work email. Nothing is shared outside the Cloudburst team.</p>
   </form><div class="done" hidden><div class="top"><span></span><button type="button" class="x" aria-label="Close">×</button></div><h2 tabindex="-1">Thank you. We have your details.</h2><p class="note">Our team will reach back on your work email.</p></div></dialog>
   <dialog class="mob" aria-label="Menu"><nav><button type="button" class="x" aria-label="Close menu">×</button>${$$('.nl a').map(a => `<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('')}<button type="button" class="btn" data-ask="talent">Join as talent</button></nav></dialog>`);
@@ -166,6 +170,7 @@ window.CB = (() => {
   const lock = () => { root.style.overflow = $('dialog[open]') ? 'hidden' : ''; };
   function openAsk(i, c = '') {
     if (i === 'talent' || i === 'survey' || !T[i]) { toTalent(); return; }
+    if (PAGE[i]) { toPage(i); return; }
     intent = i; ctx = c || ''; if (mob.open) mob.close(); $('#askW').textContent = T[i][0]; $('#askT').textContent = T[i][1]; $('#askC').textContent = ctx; $('#askC').hidden = !ctx;
     $('#askL').textContent = i === 'nominate' ? 'Who should we invite, and why?' : 'Anything we should know (optional)';
     F.msg.required = i === 'nominate';
@@ -180,12 +185,12 @@ window.CB = (() => {
     if (!F.name.value.trim()) return say('Please add your name.');
     if (!workEmail(email)) return say('Please use your work email, not a personal one.');
     if (F.msg.required && !F.msg.value.trim()) return say('Please tell us who to invite.');
-    b.disabled = true; b.textContent = 'Sending'; bad.hidden = true;
+    b.disabled = true; b.textContent = 'Submitting'; bad.hidden = true;
     try {
       await intake({ kind: intent, name: F.name.value.trim(), role: F.role.value.trim(), email, message: F.msg.value.trim(), context: ctx });
       F.reset(); F.hidden = true; $('.done', ask).hidden = false; $('.done h2', ask).focus();
     } catch (err) { say(/work email/i.test(err.message) ? 'Please use your work email, not a personal one.' : /too many/i.test(err.message) ? 'Too many sign-ups just now. Please try again later.' : `That did not send. Please try again, or write to ${C.mail}.`); }
-    b.disabled = false; b.textContent = 'Send';
+    b.disabled = false; b.textContent = 'Submit';
   });
   // The walkthrough strips: one work email, what they are interested in, we reach back.
   $$('.wt').forEach(f => f.addEventListener('submit', async e => {
@@ -203,9 +208,12 @@ window.CB = (() => {
   const JOIN = (qs.get('join') || '').toLowerCase();
   if (JOIN === 'talent') toTalent();
   else if (JOIN === 'walkthrough') addEventListener('load', () => { const w = $('#walkthrough'); if (w) { w.scrollIntoView(); setTimeout(() => $('input', w).focus({ preventScroll: true }), 300); } });
+  else if (PAGE[JOIN]) toPage(JOIN);
   else if (T[JOIN]) addEventListener('load', () => openAsk(JOIN));
   [ask, mob].forEach(d => { d.addEventListener('close', lock); d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x')) d.close(); }); });
   document.addEventListener('click', e => {
+    const pg = e.target.closest('a[data-page]');
+    if (pg) { e.preventDefault(); toPage(pg.dataset.page); return; }
     const b = e.target.closest('[data-ask]');
     if (b) { e.preventDefault(); openAsk(b.dataset.ask, b.dataset.ctx); return; }
     const m = e.target.closest('.menu-b'); if (m) { mob.showModal(); lock(); return; }

@@ -89,7 +89,7 @@ function head() {
 
 function nav(label = 'Continue') {
   return `<div class="cb-nav"><button type="button" class="cb-back" data-act="back">Back</button>
-    <button type="submit" class="cb-go"${S.sending ? ' disabled' : ''}>${S.sending ? 'Sending…' : label}</button></div>`;
+    <button type="submit" class="cb-go"${S.sending ? ' disabled' : ''}>${S.sending ? 'Submitting…' : label}</button></div>`;
 }
 
 // Screens ---------------------------------------------------------------------------
@@ -180,7 +180,7 @@ function step5() {
       ${err('consent')}
       ${S.a.coming === 'yes' ? `<button type="button" role="checkbox" class="cb-consent" aria-checked="${S.whatsapp}" data-act="whatsapp"><span class="box" aria-hidden="true"></span><span>${esc(WHATSAPP)} <span class="cb-opt">optional</span></span></button>` : ''}
     </div>` : ''}
-    ${nav('Send my question')}</form></main>${foot()}`;
+    ${nav('Submit my question')}</form></main>${foot()}`;
 }
 
 function thanks() {

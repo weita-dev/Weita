@@ -1,0 +1,13 @@
+/* Sponsor and exhibitor pages: same look as Ask the leaders. */
+.cb-bar a { text-decoration: none; }
+.cb-title { margin: 0 0 14px; font: 700 clamp(32px, 7.5vw, 48px)/1.06 var(--head); letter-spacing: -.02em; }
+.cb-eyebrow { margin-top: 36px; }
+.cb-lines { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 8px; }
+.cb-lines li { position: relative; padding-left: 20px; color: var(--soft); }
+.cb-lines li::before { content: ''; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.cb-card { padding: 6px 20px 24px; border-radius: 20px; background: rgba(10,8,32,.45); border: 1px solid var(--line); }
+.cb-card .cb-h2 { margin-top: 20px; }
+.cb-card .cb-h2:focus { outline: none; }
+.cb-nav .cb-note { margin: 0; max-width: 26em; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 520px) { .cb-nav { flex-direction: column-reverse; align-items: stretch; } }
